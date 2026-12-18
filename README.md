@@ -22,8 +22,14 @@ Site profissional que apresenta a expertise em:
 
 ```
 LP-empresarial/
-├── index.html          # Arquivo principal com HTML, CSS e estrutura
-└── README.md          # Este arquivo
+├── index.html            # Página: HTML, CSS próprio e script do contato
+├── styles.css            # CSS do Tailwind gerado (não editar à mão)
+├── tailwind.config.js    # Configuração do build do CSS
+├── tailwind.input.css    # Entrada do build do CSS
+├── logo.png, foto-marcus-silva.jpg, og.jpg, favicon.*, apple-touch-icon.png
+├── curriculo-marcus-silva.pdf
+├── robots.txt, sitemap.xml
+└── README.md             # Este arquivo
 ```
 
 ### Seções do Site
@@ -41,7 +47,7 @@ LP-empresarial/
 
 - **HTML5** - Estrutura semântica
 - **CSS3** - Estilização avançada com variáveis CSS
-- **Tailwind CSS** - Framework utilitário para design responsivo
+- **Tailwind CSS 3.4** - Framework utilitário, com o CSS gerado em `styles.css` (sem o CDN, que não é para produção)
 - **JavaScript** - Interatividade (scroll suave)
 
 ## 🎨 Paleta de Cores
@@ -66,6 +72,17 @@ O site é totalmente responsivo com breakpoints:
 2. Navegue pelas seções usando o menu ou scroll
 3. Utilize os botões de CTA para chamar à ação
 4. Preencha o formulário de contato para enviar mensagens
+
+## 🎨 Build do CSS
+
+O `styles.css` contém só as classes do Tailwind usadas no `index.html`. **Depois de acrescentar ou trocar classes do
+Tailwind no HTML, gere o CSS de novo**, senão a classe nova não tem efeito:
+
+```bash
+npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind.input.css -o styles.css --minify
+```
+
+O CSS próprio (variáveis, `.card`, `.btn-primary` etc.) continua no `<style>` do `index.html` e não precisa de build.
 
 ## 💻 Customizações Possíveis
 
