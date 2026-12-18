@@ -16,7 +16,7 @@ LP-empresarial/
 ├── sitemap.xml
 ├── assets/                     # Tudo o que o site serve
 │   ├── css/styles.css          # CSS gerado pelo build (não editar à mão)
-│   ├── img/                    # logo, foto (WebP), imagem de compartilhamento (og.jpg) e favicon.png
+│   ├── img/                    # logo (WebP em 640 e 1280 px), foto (WebP), imagem de compartilhamento (og.jpg) e favicon.png
 │   └── docs/curriculo-marcus-silva.pdf
 ├── src/css/main.css            # Fonte do CSS: estilos próprios + diretivas do Tailwind
 ├── tailwind.config.js          # Configuração do build
