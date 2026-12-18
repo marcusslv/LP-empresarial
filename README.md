@@ -1,100 +1,85 @@
-# Marcus Silva | Engenharia de Software
+# marcusslv.dev
 
-Landing page empresarial apresentando serviços de arquitetura de software, desenvolvimento full stack e consultoria técnica.
+Site profissional de Marcus Silva, Engenheiro de Software: serviços de arquitetura, desenvolvimento full stack,
+integrações e consultoria técnica, com casos, trajetória e currículo.
 
-## 🎯 Sobre
+Publicado em **https://www.marcusslv.dev/** pela Vercel, a cada push na branch `main`.
 
-Site profissional que apresenta a expertise em:
-- **Arquitetura de Software** - Design escalável e sustentável
-- **Desenvolvimento Full Stack** - Soluções completas e integradas
-- **APIs e Integrações** - Comunicação entre sistemas
-- **Consultoria Técnica** - Orientação estratégica para produtos digitais
-
-## ✨ Características
-
-- **Design Moderno**: Interface dark mode elegante e profissional
-- **Responsivo**: Totalmente adaptável para dispositivos móveis
-- **Performance**: Carregamento rápido com CSS otimizado
-- **Acessibilidade**: Navegação clara e intuitiva
-- **SEO Otimizado**: Meta tags descritivas e estrutura semântica
-
-## 🏗️ Estrutura
+## Estrutura
 
 ```
 LP-empresarial/
-├── index.html            # Página: HTML, CSS próprio e script do contato
-├── styles.css            # CSS do Tailwind gerado (não editar à mão)
-├── tailwind.config.js    # Configuração do build do CSS
-├── tailwind.input.css    # Entrada do build do CSS
-├── logo.png, foto-marcus-silva.jpg, og.jpg, favicon.*, apple-touch-icon.png
-├── curriculo-marcus-silva.pdf
-├── robots.txt, sitemap.xml
-└── README.md             # Este arquivo
+├── index.html                  # A página (única)
+├── favicon.ico                 # Ficam na raiz porque navegadores e buscadores procuram aí
+├── apple-touch-icon.png
+├── robots.txt
+├── sitemap.xml
+├── assets/                     # Tudo o que o site serve
+│   ├── css/styles.css          # CSS gerado pelo build (não editar à mão)
+│   ├── img/                    # logo, foto, imagem de compartilhamento (og.jpg) e favicon.png
+│   └── docs/curriculo-marcus-silva.pdf
+├── src/css/main.css            # Fonte do CSS: estilos próprios + diretivas do Tailwind
+├── tailwind.config.js          # Configuração do build
+└── README.md
 ```
 
-### Seções do Site
+## Seções da página
 
-1. **Header** - Navegação e branding
-2. **Hero Section** - Apresentação principal com CTA
-3. **Serviços** - Card com principais ofertas
-4. **Stack Tecnológico** - Tecnologias utilizadas
-5. **Resultados** - Casos de sucesso e métricas
-6. **Sobre** - Apresentação pessoal
-7. **Contato** - Formulário de comunicação
-8. **Footer** - Links e informações adicionais
+| Âncora | Seção |
+|---|---|
+| (topo) | Hero com proposta, números e foto |
+| — | Diagnóstico: problemas que resolvo |
+| `#servicos` | Serviços |
+| — | Como eu trabalho |
+| `#stack` | Stack tecnológica |
+| `#resultados` | Resultados em números |
+| `#casos` | Casos (anonimizados) |
+| `#sobre` | Sobre |
+| `#trajetoria` | Trajetória e link para o currículo em PDF |
+| `#contato` | E-mail, LinkedIn, WhatsApp, GitHub e currículo |
 
-## 🛠️ Tecnologias
+## Tecnologias
 
-- **HTML5** - Estrutura semântica
-- **CSS3** - Estilização avançada com variáveis CSS
-- **Tailwind CSS 3.4** - Framework utilitário, com o CSS gerado em `styles.css` (sem o CDN, que não é para produção)
-- **JavaScript** - Interatividade (scroll suave)
+- HTML estático, sem framework nem JavaScript próprio.
+- [Tailwind CSS 3.4](https://v3.tailwindcss.com/) compilado para `assets/css/styles.css`, só com as classes usadas.
+- Vercel Web Analytics.
 
-## 🎨 Paleta de Cores
+## Editar
 
-| Elemento | Cor |
-|----------|-----|
-| Background | #0B0B0B |
-| Surface | #151515 |
-| Text | #F5F5F5 |
-| Muted | #B0B0B0 |
-| Border | #292929 |
-
-## 📱 Responsividade
-
-O site é totalmente responsivo com breakpoints:
-- **Desktop**: Versão completa com navegação horizontal
-- **Mobile** (< 768px): Menu reduzido, layout otimizado
-
-## 🚀 Como Usar
-
-1. Abra o arquivo `index.html` em um navegador web
-2. Navegue pelas seções usando o menu ou scroll
-3. Utilize os botões de CTA para chamar à ação
-4. Preencha o formulário de contato para enviar mensagens
-
-## 🎨 Build do CSS
-
-O `styles.css` contém só as classes do Tailwind usadas no `index.html`. **Depois de acrescentar ou trocar classes do
-Tailwind no HTML, gere o CSS de novo**, senão a classe nova não tem efeito:
+- **Textos e seções:** direto no `index.html`.
+- **Cores e estilos próprios** (`.card`, `.btn-primary`, `.section-kicker` etc.): em `src/css/main.css`. As cores
+  ficam nas variáveis do `:root`.
+- **Depois de qualquer mudança de CSS ou de classe do Tailwind no HTML, gere o CSS de novo:**
 
 ```bash
-npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind.input.css -o styles.css --minify
+npx tailwindcss@3.4.17 -c tailwind.config.js -i src/css/main.css -o assets/css/styles.css --minify
 ```
 
-O CSS próprio (variáveis, `.card`, `.btn-primary` etc.) continua no `<style>` do `index.html` e não precisa de build.
+Sem esse passo, a classe nova não tem efeito no site. O `styles.css` gerado vai no commit, porque a Vercel publica os
+arquivos como estão, sem build.
 
-## 💻 Customizações Possíveis
+Em `src/css/main.css`, o CSS próprio vem antes das diretivas `@tailwind`: onde as regras se cruzam (por exemplo,
+`.container`), vale a do Tailwind.
 
-- Editar as seções de conteúdo diretamente no HTML
-- Ajustar cores alterando as variáveis CSS no `:root`
-- Modificar espaçamento e layout com classes Tailwind
-- Integrar formulário de contato com backend
+## Rodar localmente
 
-## 📧 Contato
+```bash
+python3 -m http.server 8000
+```
 
-Para mais informações, visite as redes sociais ou preencha o formulário de contato no site.
+Abra http://localhost:8000. Os caminhos começam com `/`, então abrir o `index.html` direto pelo navegador quebra as
+imagens e o CSS.
 
----
+## SEO e compartilhamento
 
-**Desenvolvido com ❤️ para empresas e produtos digitais**
+- `<head>` com `description`, `canonical`, Open Graph (`assets/img/og.jpg`, 1200×630), Twitter Card e JSON-LD
+  `Person` ligando o site ao LinkedIn e ao GitHub.
+- `robots.txt` e `sitemap.xml` na raiz. Ao mudar a página, atualize o `<lastmod>` do sitemap.
+- Para atualizar o cartão do link no LinkedIn depois de mudar título, descrição ou imagem, rode o
+  [Post Inspector](https://www.linkedin.com/post-inspector/) com `https://www.marcusslv.dev/`.
+
+## Conferir antes de publicar
+
+- [PageSpeed Insights](https://pagespeed.web.dev/): em 18/12/2026, celular com 95 de desempenho, 95 de acessibilidade
+  (antes da correção de contraste), 100 de práticas recomendadas e 100 de SEO.
+- Largura de celular (375 px) sem rolagem horizontal.
